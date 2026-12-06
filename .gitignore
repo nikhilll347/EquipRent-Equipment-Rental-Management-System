@@ -1,0 +1,24 @@
+# React
+**/node_modules/
+**/dist/
+**/build/
+
+# Spring Boot
+**/target/
+
+# Private configuration
+**/application.properties
+**/.env
+**/.env.*
+!**/.env.example
+
+# IDE files
+**/.idea/
+**/.vscode/
+
+# System files
+.DS_Store
+Thumbs.db
+equipment-rental/oracleJdk-27/
+
+equipment-rental/oracleJdk-27/
