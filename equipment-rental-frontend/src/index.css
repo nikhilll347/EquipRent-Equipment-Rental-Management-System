@@ -242,7 +242,7 @@ code {
   color: white;
   font-weight: bold;
   font-size: 15px;
-  cursor: not-allowed;
+  cursor: pointer;
   opacity: 0.65;
 }
 

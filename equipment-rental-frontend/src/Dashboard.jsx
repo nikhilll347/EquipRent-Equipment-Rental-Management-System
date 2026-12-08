@@ -1,5 +1,5 @@
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import './Dashboard.css';
 
 const equipmentImages = {
@@ -44,6 +44,16 @@ const [newEquipmentDailyRate, setNewEquipmentDailyRate] = useState('');
 const [newEquipmentDeposit, setNewEquipmentDeposit] = useState('');
 const [newEquipmentQuantity, setNewEquipmentQuantity] = useState('');
 const [addingEquipment, setAddingEquipment] = useState(false);
+const addEquipmentFormRef = useRef(null);
+
+useEffect(() => {
+  if (showAddEquipment) {
+    addEquipmentFormRef.current?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'center'
+    });
+  }
+}, [showAddEquipment]);
 // ADMIN: EDIT EQUIPMENT
 const [editingEquipmentId, setEditingEquipmentId] = useState(null);
 const [editEquipmentName, setEditEquipmentName] = useState('');
@@ -1889,7 +1899,7 @@ const deleteEquipment = async (id) => {
             />
             {/* ADMIN: ADD EQUIPMENT FORM */}
 {isAdmin && showAddEquipment && (
-  <div className="equipment-product-card">
+  <div className="equipment-product-card" ref={addEquipmentFormRef}>
     <div className="equipment-product-info">
 
       <h2>Add New Equipment</h2>
